@@ -23,7 +23,9 @@ Custom Business Documents      define your own conditions and expected values
 Core idea: Apply the same verification rules across thousands of documents while the expected values change for each record.
 
 <p align="center">
-  <img src="DOC_VLM_DEMO_IMAGE.jpg" alt="Document Verification Demo" width="1000">
+  <img src="docs/verify_fail.png" alt="Mismatch caught: the API returns verdict false with the specific unmatched reasons" width="1000">
+  <br><br>
+  <img src="docs/verify_pass.png" alt="All conditions verified: the API returns verdict true" width="1000">
 </p>
 
 ## Why
