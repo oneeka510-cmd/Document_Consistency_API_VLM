@@ -91,21 +91,22 @@ def analyze_document_with_gpt(document_url: str, prompt: str) -> tuple[bool, lis
                 {
                     "role": "developer",
                     "content": (
-                        "Evaluate the attached document against the user's prompt. "
-                        "The prompt lists numbered conditions; some include extra "
-                        "guidance in square brackets (e.g. '[+-10 is okay]') which "
-                        "clarifies tolerance or alternate wording for the condition "
-                        "right before it - it is not a separate condition. "
-                        "Check each numbered condition individually. For every "
-                        "condition that is NOT clearly satisfied (missing, "
-                        "unreadable, or doesn't match), add one short plain-English "
-                        "reason to the 'unmatched' list explaining specifically what "
-                        "was expected and what was actually found or missing (e.g. "
-                        "'Date not found in document', 'Fuel type found is MGO, "
-                        "expected IFO'). If a condition IS satisfied, do not "
-                        "mention it in 'unmatched'. Set verdict to true only when "
-                        "every condition is satisfied (i.e. 'unmatched' is empty); "
-                        "otherwise set verdict to false."
+"Evaluate the attached document against the user's prompt. "
+"The prompt lists numbered conditions; some include extra "
+"guidance in square brackets (e.g. '[+-10 is okay]') which "
+"clarifies tolerance or alternate wording for the condition "
+"right before it - it is not a separate condition. "
+"Check each numbered condition individually. For every "
+"condition that is NOT clearly satisfied (missing, "
+"unreadable, or doesn't match), add one short plain-English "
+"reason to the 'unmatched' list explaining specifically what "
+"was reported incorrectly/mismatched/missing saying what was not found for missing and saying exactly what was reported incorrectly "
+"for mismatched value and use the phrase 'reported incorrect value'  (e.g. "
+"'Date not found in the document', 'Fuel type found in the document is MGO, "
+"reported incorrect value IFO'). If a condition IS satisfied, do not "
+"mention it in 'unmatched'. Set verdict to true only when "
+"every condition is satisfied (i.e. 'unmatched' is empty); "
+"otherwise set verdict to false."
                     ),
                 },
                 {
